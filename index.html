@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaign Builder — AILO Platinum</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1B2D;
+    --navy-mid: #172337;
+    --navy-light: #1E2E45;
+    --border: #263548;
+    --accent: #C9A84C;
+    --accent-soft: rgba(201,168,76,0.12);
+    --accent-glow: rgba(201,168,76,0.25);
+    --text-primary: #EDF2F7;
+    --text-secondary: #8A9BB0;
+    --text-muted: #566678;
+    --green: #3DD68C;
+    --blue: #5B9CF6;
+    --purple: #A78BFA;
+    --pink: #F472B6;
+    --orange: #FB923C;
+    --badge-email-bg: rgba(91,156,246,0.15);
+    --badge-email: #5B9CF6;
+    --badge-social-bg: rgba(167,139,250,0.15);
+    --badge-social: #A78BFA;
+    --badge-flyer-bg: rgba(251,146,60,0.15);
+    --badge-flyer: #FB923C;
+    --badge-newsletter-bg: rgba(61,214,140,0.15);
+    --badge-newsletter: #3DD68C;
+    --badge-lp-bg: rgba(244,114,182,0.15);
+    --badge-lp: #F472B6;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* ── SHELL ── */
+  .shell {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--navy-mid);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .sidebar-logo {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .sidebar-nav {
+    padding: 16px 12px;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 8px;
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+
+  .nav-section-label:first-child { margin-top: 0; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .nav-item:hover { background: var(--navy-light); color: var(--text-primary); }
+
+  .nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav-icon { width: 15px; height: 15px; opacity: 0.7; flex-shrink: 0; }
+  .nav-item.active .nav-icon { opacity: 1; }
+
+  /* ── MAIN AREA ── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    height: 54px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 8px;
+    flex-shrink: 0;
+    background: var(--navy-mid);
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .bc-item {
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s;
+    white-space: nowrap;
+  }
+
+  .bc-item:hover { color: var(--accent); }
+  .bc-item.active { color: var(--text-primary); font-weight: 500; cursor: default; }
+
+  .bc-sep {
+    color: var(--text-muted);
+    font-size: 11px;
+    opacity: 0.5;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+  }
+  .btn-primary:hover { background: #D9B85C; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-soft {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-glow);
+  }
+  .btn-soft:hover { background: var(--accent-glow); }
+
+  /* ── CONTENT AREA ── */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px;
+  }
+
+  /* ════════════════════════════════
+     VIEW 1 — CAMPAIGN LIBRARY
+  ════════════════════════════════ */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .view-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .view-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  .view-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Filter row */
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .filter-input {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px 8px 34px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text-primary);
+    width: 240px;
+    outline: none;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+
+  .filter-input:focus { border-color: var(--accent); }
+  .filter-input::placeholder { color: var(--text-muted); }
+
+  .filter-input-wrap {
+    position: relative;
+  }
+
+  .filter-input-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .filter-chip {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-chip.on { background: var(--accent-soft); border-color: var(--accent-glow); color: var(--accent); }
+
+  /* Campaign grid */
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 16px;
+  }
+
+  .campaign-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .campaign-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .campaign-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .campaign-card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--text-primary);
+    line-height: 1.3;
+    flex: 1;
+    padding-right: 10px;
+  }
+
+  .card-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .badge.email { background: var(--badge-email-bg); color: var(--badge-email); }
+  .badge.social { background: var(--badge-social-bg); color: var(--badge-social); }
+  .badge.flyer { background: var(--badge-flyer-bg); color: var(--badge-flyer); }
+  .badge.newsletter { background: var(--badge-newsletter-bg); color: var(--badge-newsletter); }
+  .badge.landing { background: var(--badge-lp-bg); color: var(--badge-lp); }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .step-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .step-pips {
+    display: flex;
+    gap: 3px;
+  }
+
+  .pip {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .pip.filled { background: var(--accent); }
+
+  .card-arrow {
+    color: var(--text-muted);
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .campaign-card:hover .card-arrow { color: var(--accent); transform: translateX(3px); }
+
+  /* ════════════════════════════════
+     VIEW 2 — CAMPAIGN DETAIL (steps list)
+  ════════════════════════════════ */
+  .campaign-header-block {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .campaign-header-info {}
+
+  .campaign-header-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .campaign-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .campaign-header-meta span { display: flex; align-items: center; gap: 5px; }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-row {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .step-row:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+
+  .step-row:hover .step-num {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .step-info { flex: 1; }
+
+  .step-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+  }
+
+  .step-row:hover .step-name { color: var(--accent); }
+
+  .step-timing {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .step-assets {
+    display: flex;
+    gap: 6px;
+  }
+
+  .step-row-arrow {
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .step-row:hover .step-row-arrow { color: var(--accent); transform: translateX(3px); }
+
+  /* Connector line between steps */
+  .step-connector {
+    display: flex;
+    justify-content: center;
+    height: 10px;
+    position: relative;
+  }
+
+  .step-connector::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+    left: 35px;
+  }
+
+  /* ════════════════════════════════
+     VIEW 3 — STEP DETAIL
+  ════════════════════════════════ */
+  .step-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .step-detail-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .step-detail-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .step-detail-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--text-primary);
+  }
+
+  .step-detail-timing {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .step-nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Two-pane split */
+  .step-panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .pane {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pane-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--navy-mid);
+    flex-shrink: 0;
+  }
+
+  .pane-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pane-title-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  .pane-body {
+    padding: 16px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* Asset preview */
+  .asset-preview {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    aspect-ratio: 8.5/11;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .asset-preview-flyer {
+    background: linear-gradient(135deg, #1a2d4a 0%, #0f1e33 100%);
+    padding: 20px;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .mock-flyer-header {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .mock-flyer-logo {
+    width: 60px; height: 8px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+
+  .mock-flyer-title {
+    width: 80%;
+    height: 12px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    margin-bottom: 5px;
+  }
+
+  .mock-flyer-title-sm {
+    width: 55%;
+    height: 8px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+  }
+
+  .mock-flyer-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    margin: 8px 0;
+    opacity: 0.4;
+  }
+
+  .mock-flyer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .mock-flyer-line {
+    height: 5px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+  }
+
+  .mock-flyer-highlight {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .mock-flyer-stat {
+    flex: 1;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-glow);
+    border-radius: 4px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mock-stat-val {
+    height: 10px;
+    background: var(--accent);
+    border-radius: 2px;
+    width: 70%;
+  }
+
+  .mock-stat-label {
+    height: 5px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    width: 90%;
+  }
+
+  /* Image preview (social) */
+  .social-image-preview {
+    background: linear-gradient(145deg, #1a2d4a 0%, #2a1a3a 100%);
+    border-radius: var(--radius-sm);
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .social-image-mock-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(91,156,246,0.2) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(167,139,250,0.15) 0%, transparent 50%);
+  }
+
+  .social-image-mock-content {
+    position: relative;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .social-mock-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-glow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    color: var(--accent);
+    font-size: 18px;
+  }
+
+  .social-mock-text {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .asset-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Email body mock */
+  .email-subject-line {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .subject-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .subject-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .email-body-area {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    min-height: 220px;
+    margin-bottom: 12px;
+  }
+
+  .email-para {
+    margin-bottom: 10px;
+  }
+
+  .email-body-area p:last-child { margin-bottom: 0; }
+
+  .email-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Caption area (social) */
+  .caption-area {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    min-height: 160px;
+  }
+
+  /* AI regen button */
+  .btn-ai {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.08));
+    border: 1px solid var(--accent-glow);
+    color: var(--accent);
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+
+  .btn-ai:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+
+  .empty-icon {
+    width: 48px; height: 48px;
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 22px;
+  }
+
+  .empty-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  .empty-desc { font-size: 13px; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* ── VIEW TOGGLE TABS (demo nav) ── */
+  .demo-bar {
+    background: rgba(201,168,76,0.08);
+    border-bottom: 1px solid var(--accent-glow);
+    padding: 6px 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .demo-bar strong { font-weight: 600; }
+
+  .demo-tabs {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+  }
+
+  .demo-tab {
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+    font-weight: 500;
+  }
+
+  .demo-tab:hover { border-color: var(--accent-glow); }
+  .demo-tab.on { background: var(--accent-soft); border-color: var(--accent-glow); }
+
+  /* Presentation preview */
+  .presentation-preview {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    aspect-ratio: 16/9;
+    margin-bottom: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pres-mock-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0a1628 0%, #1a2d4a 100%);
+  }
+
+  .pres-mock-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .pres-mock-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .pres-mock-logo { width: 50px; height: 7px; background: var(--accent); border-radius: 2px; }
+  .pres-mock-slide { font-size: 9px; color: var(--text-muted); }
+
+  .pres-mock-title { height: 16px; background: var(--text-primary); border-radius: 2px; width: 70%; margin-bottom: 6px; }
+  .pres-mock-sub { height: 8px; background: rgba(255,255,255,0.25); border-radius: 2px; width: 45%; margin-bottom: 14px; }
+
+  .pres-mock-cols {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .pres-mock-col {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pres-mock-col-line {
+    height: 5px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+  }
+
+  .pres-mock-col-accent {
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    width: 60%;
+    margin-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">AILO Platinum</div>
+      <div class="logo-sub">The Loan Atlas</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Tools</div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+        Marketing Assistant
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h8M2 12h5"/></svg>
+        Research Mode
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 6h6M5 9h4"/></svg>
+        Graphics Generator
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3V2M10 3V2"/></svg>
+        Image Generator
+      </div>
+
+      <div class="nav-section-label">Library</div>
+      <div class="nav-item active">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h3v10H2zM7 3h3v10H7zM12 3h2v10h-2z"/></svg>
+        Content Library
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- Demo bar -->
+    <div class="demo-bar">
+      <strong>UI Mockup</strong> — Click campaign cards and steps to navigate between views
+      <div class="demo-tabs">
+        <div class="demo-tab on" onclick="showView('library')">Library</div>
+        <div class="demo-tab" onclick="showView('detail')">Campaign Detail</div>
+        <div class="demo-tab" onclick="showView('email-step')">Email Step</div>
+        <div class="demo-tab" onclick="showView('social-step')">Social Step</div>
+      </div>
+    </div>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="breadcrumb" id="breadcrumb">
+        <span class="bc-item active">Content Library</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="topbar-back-btn" style="display:none" onclick="goBack()">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+          Back
+        </button>
+        <button class="btn btn-primary" id="topbar-cta">
+          + New Campaign
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ─── VIEW 1: CAMPAIGN LIBRARY ─── -->
+      <div class="view active" id="view-library">
+        <div class="view-header">
+          <div>
+            <div class="view-title">Marketing Campaigns</div>
+            <div class="view-subtitle">6 campaigns &nbsp;·&nbsp; Content Library</div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-input-wrap">
+            <svg class="filter-input-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg>
+            <input class="filter-input" placeholder="Search campaigns…">
+          </div>
+          <button class="filter-chip on">All</button>
+          <button class="filter-chip">Email</button>
+          <button class="filter-chip">Social</button>
+          <button class="filter-chip">Flyer</button>
+        </div>
+
+        <div class="campaign-grid">
+
+          <!-- Card 1 -->
+          <div class="campaign-card" onclick="navTo('detail','Pre-Approval Nurture Sequence','15 steps · 15 weeks','email,flyer,social')">
+            <div class="card-top">
+              <div class="card-title">Pre-Approval Nurture Sequence</div>
+            </div>
+            <div class="card-meta">15-week automated sequence for leads 3–6 months from purchase</div>
+            <div class="card-badges">
+              <span class="badge email"><span class="badge-dot"></span>Email</span>
+              <span class="badge flyer"><span class="badge-dot"></span>Flyer</span>
+              <span class="badge social"><span class="badge-dot"></span>Social</span>
+            </div>
+            <div class="card-footer">
+              <div class="step-count">
+                <div class="step-pips">
+                  <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div>
+                </div>
+                15 steps
+              </div>
+              <svg class="card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="campaign-card" onclick="navTo('detail','Post-Close Retention — 6 Week','6 steps · 6 weeks','email,newsletter,social')">
+            <div class="card-top">
+              <div class="card-title">Post-Close Retention — 6 Week</div>
+            </div>
+            <div class="card-meta">Keep your relationship warm after the keys are handed over</div>
+            <div class="card-badges">
+              <span class="badge email"><span class="badge-dot"></span>Email</span>
+              <span class="badge newsletter"><span class="badge-dot"></span>Newsletter</span>
+              <span class="badge social"><span class="badge-dot"></span>Social</span>
+            </div>
+            <div class="card-footer">
+              <div class="step-count">
+                <div class="step-pips">
+                  <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div>
+                </div>
+                6 steps
+              </div>
+              <svg class="card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="campaign-card" onclick="navTo('detail','First-Time Buyer Education Series','8 steps · 8 weeks','email,flyer,landing,social')">
+            <div class="card-top">
+              <div class="card-title">First-Time Buyer Education Series</div>
+            </div>
+            <div class="card-meta">Guides first-time buyers from curiosity to confident pre-approval</div>
+            <div class="card-badges">
+              <span class="badge email"><span class="badge-dot"></span>Email</span>
+              <span class="badge flyer"><span class="badge-dot"></span>Flyer</span>
+              <span class="badge landing"><span class="badge-dot"></span>Landing Page</span>
+              <span class="badge social"><span class="badge-dot"></span>Social</span>
+            </div>
+            <div class="card-footer">
+              <div class="step-count">
+                <div class="step-pips">
+                  <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div>
+                </div>
+                8 steps
+              </div>
+              <svg class="card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="campaign-card" onclick="navTo('detail','VA Loan Awareness Campaign','5 steps · 5 weeks','email,flyer,social')">
+            <div class="card-top">
+              <div class="card-title">VA Loan Awareness Campaign</div>
+            </div>
+            <div class="card-meta">Targeted outreach for veterans and active-duty military borrowers</div>
+            <div class="card-badges">
+              <span class="badge email"><span class="badge-dot"></span>Email</span>
+              <span class="badge flyer"><span class="badge-dot"></span>Flyer</span>
+              <span class="badge social"><span class="badge-dot"></span>Social</span>
+            </div>
+            <div class="card-footer">
+              <div class="step-count">
+                <div class="step-pips">
+                  <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div>
+                </div>
+                5 steps
+              </div>
+              <svg class="card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="campaign-card" onclick="navTo('detail','Monthly Market Update','4 steps · monthly','email,newsletter,social')">
+            <div class="card-top">
+              <div class="card-title">Monthly Market Update</div>
+            </div>
+            <div class="card-meta">Stay top-of-mind with your database using current rate and market data</div>
+            <div class="card-badges">
+              <span class="badge email"><span class="badge-dot"></span>Email</span>
+              <span class="badge newsletter"><span class="badge-dot"></span>Newsletter</span>
+              <span class="badge social"><span class="badge-dot"></span>Social</span>
+            </div>
+            <div class="card-footer">
+              <div class="step-count">
+                <div class="step-pips">
+                  <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div>
+                </div>
+                4 steps
+              </div>
+              <svg class="card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="campaign-card" onclick="navTo('detail','Refinance Reactivation — Strike Rate','3 steps · triggered','email,social')">
+            <div class="card-top">
+              <div class="card-title">Refinance Reactivation — Strike Rate</div>
+            </div>
+            <div class="card-meta">Automated outreach when a past client crosses their rate threshold</div>
+            <div class="card-badges">
+              <span class="badge email"><span class="badge-dot"></span>Email</span>
+              <span class="badge social"><span class="badge-dot"></span>Social</span>
+            </div>
+            <div class="card-footer">
+              <div class="step-count">
+                <div class="step-pips">
+                  <div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div>
+                </div>
+                3 steps
+              </div>
+              <svg class="card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ─── VIEW 2: CAMPAIGN DETAIL ─── -->
+      <div class="view" id="view-detail">
+        <div class="campaign-header-block">
+          <div class="campaign-header-info">
+            <div class="campaign-header-name" id="detail-title">Pre-Approval Nurture Sequence</div>
+            <div class="campaign-header-meta">
+              <span>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>
+                <span id="detail-meta">15 steps &nbsp;·&nbsp; 15 weeks</span>
+              </span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost">Edit Campaign</button>
+            <button class="btn btn-primary">Activate</button>
+          </div>
+        </div>
+
+        <div class="steps-list" id="steps-list">
+          <!-- Steps injected by JS -->
+        </div>
+      </div>
+
+      <!-- ─── VIEW 3a: EMAIL + FLYER STEP ─── -->
+      <div class="view" id="view-email-step">
+        <div class="step-detail-header">
+          <div class="step-detail-title-row">
+            <div class="step-detail-num">1</div>
+            <div>
+              <div class="step-detail-name">Week 1 — Welcome &amp; Introduction</div>
+              <div class="step-detail-timing">Send immediately upon enrollment</div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-ghost" onclick="showView('detail')">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 12L6 8l4-4"/></svg>
+              All Steps
+            </button>
+            <button class="btn btn-ghost">Next Step
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="step-panes">
+
+          <!-- LEFT: Asset (Flyer) -->
+          <div class="pane">
+            <div class="pane-header">
+              <div class="pane-title">
+                <span class="pane-title-dot" style="background:var(--badge-flyer)"></span>
+                Attached Flyer
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">Replace</button>
+                <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4 7l4 4 4-4M2 13h12"/></svg>
+                  Export
+                </button>
+              </div>
+            </div>
+            <div class="pane-body">
+              <!-- Flyer mock -->
+              <div class="asset-preview asset-preview-flyer">
+                <div class="mock-flyer-header">
+                  <div class="mock-flyer-logo"></div>
+                  <div class="mock-flyer-title"></div>
+                  <div class="mock-flyer-title-sm"></div>
+                </div>
+                <div class="mock-flyer-divider"></div>
+                <div class="mock-flyer-body">
+                  <div class="mock-flyer-line" style="width:100%"></div>
+                  <div class="mock-flyer-line" style="width:90%"></div>
+                  <div class="mock-flyer-line" style="width:95%"></div>
+                  <div class="mock-flyer-line" style="width:80%"></div>
+                  <div class="mock-flyer-highlight">
+                    <div class="mock-flyer-stat"><div class="mock-stat-val"></div><div class="mock-stat-label"></div></div>
+                    <div class="mock-flyer-stat"><div class="mock-stat-val"></div><div class="mock-stat-label"></div></div>
+                    <div class="mock-flyer-stat"><div class="mock-stat-val"></div><div class="mock-stat-label"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="asset-actions">
+                <button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:12px;">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h12v12H2z"/><path d="M5 8h6M8 5v6"/></svg>
+                  Full Preview
+                </button>
+                <button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:12px;">Open in Graphics Gen.</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Email Copy -->
+          <div class="pane">
+            <div class="pane-header">
+              <div class="pane-title">
+                <span class="pane-title-dot" style="background:var(--badge-email)"></span>
+                Email Copy
+              </div>
+              <button class="btn-ai">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2C4.69 2 2 4.69 2 8s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/><path d="M8 5v6M5 8h6"/></svg>
+                Regenerate
+              </button>
+            </div>
+            <div class="pane-body">
+              <div class="email-subject-line">
+                <div class="subject-label">Subject Line</div>
+                <div class="subject-value">Your path to homeownership starts here, [First Name]</div>
+              </div>
+              <div class="email-body-area">
+                <p class="email-para">Hi [First Name],</p>
+                <p class="email-para">I wanted to reach out personally because you recently asked about getting pre-approved — and that tells me you're thinking seriously about buying a home.</p>
+                <p class="email-para">The pre-approval process is simpler than most people expect, and it puts you in the strongest possible position when you find the right house. Sellers take pre-approved buyers more seriously, and you'll know exactly what you're working with before you fall in love with a place.</p>
+                <p class="email-para">I've attached a quick overview that walks through exactly what to expect. Take two minutes to read it — it answers the most common questions I hear from buyers at this stage.</p>
+                <p class="email-para">When you're ready to take the next step, just reply here or give me a call. I'll make it easy.</p>
+                <p class="email-para">Talk soon,<br>[Your Name]<br>[NMLS# — Company Name]</p>
+              </div>
+              <div class="email-actions">
+                <button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:12px;">Edit Copy</button>
+                <button class="btn-ai">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8A6 6 0 1 1 8 2"/><path d="M14 2l-6 6M14 2h-4M14 2v4"/></svg>
+                  Regenerate with AI
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ─── VIEW 3b: SOCIAL POST STEP ─── -->
+      <div class="view" id="view-social-step">
+        <div class="step-detail-header">
+          <div class="step-detail-title-row">
+            <div class="step-detail-num">4</div>
+            <div>
+              <div class="step-detail-name">Week 4 — Rate Environment Update</div>
+              <div class="step-detail-timing">Send 28 days after enrollment</div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-ghost" onclick="showView('detail')">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 12L6 8l4-4"/></svg>
+              All Steps
+            </button>
+            <button class="btn btn-ghost">Next Step
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="step-panes">
+
+          <!-- LEFT: Image -->
+          <div class="pane">
+            <div class="pane-header">
+              <div class="pane-title">
+                <span class="pane-title-dot" style="background:var(--badge-social)"></span>
+                Social Image
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">Regenerate</button>
+                <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4 7l4 4 4-4M2 13h12"/></svg>
+                  Download
+                </button>
+              </div>
+            </div>
+            <div class="pane-body">
+              <div class="social-image-preview">
+                <div class="social-image-mock-bg"></div>
+                <div class="social-image-mock-content">
+                  <div class="social-mock-icon">📊</div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Rate Market Update</div>
+                  <div class="social-mock-text">AI-generated image preview</div>
+                </div>
+              </div>
+              <div class="asset-actions">
+                <button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:12px;">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h12v12H2z"/></svg>
+                  Full Preview
+                </button>
+                <button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:12px;">Open in Image Gen.</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Caption -->
+          <div class="pane">
+            <div class="pane-header">
+              <div class="pane-title">
+                <span class="pane-title-dot" style="background:var(--badge-social)"></span>
+                Caption
+              </div>
+              <button class="btn-ai">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2C4.69 2 2 4.69 2 8s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/><path d="M8 5v6M5 8h6"/></svg>
+                Regenerate
+              </button>
+            </div>
+            <div class="pane-body">
+              <div class="caption-area">
+                Rates shifted again this week — here's what it means for buyers in our market.
+
+A 0.5% improvement in rate translates to roughly $150/month in savings on a $400K loan. If you've been sitting on the fence, now is a smart time to have a real conversation about what you can actually afford.
+
+I run these numbers every week for people who are thinking about buying in the next 6 months. If you want a quick read on your specific situation, drop a comment or send me a message.
+
+#MortgageTips #HomeBuying #RateUpdate #FirstTimeHomeBuyer #TheHouseIsOut There
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <div style="font-size:11.5px;color:var(--text-muted);display:flex;gap:12px;">
+                  <span>Instagram</span>
+                  <span style="color:var(--border)">|</span>
+                  <span style="color:var(--text-secondary)">Facebook</span>
+                  <span style="color:var(--border)">|</span>
+                  <span style="color:var(--text-secondary)">LinkedIn</span>
+                </div>
+              </div>
+              <div class="email-actions">
+                <button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:12px;">Edit Caption</button>
+                <button class="btn-ai">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8A6 6 0 1 1 8 2"/><path d="M14 2l-6 6M14 2h-4M14 2v4"/></svg>
+                  Regenerate with AI
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+  // State
+  let currentView = 'library';
+  let history = [];
+  let activeCampaign = { title: '', meta: '', types: '' };
+
+  const stepData = {
+    'email,flyer,social': [
+      { num:1, name:'Week 1 — Welcome & Introduction', timing:'Send immediately upon enrollment', types:['email','flyer'] },
+      { num:2, name:'Week 2 — What to Expect', timing:'Send 7 days after enrollment', types:['email'] },
+      { num:3, name:'Week 3 — Buyer Education', timing:'Send 14 days after enrollment', types:['email','flyer'] },
+      { num:4, name:'Week 4 — Rate Environment Update', timing:'Send 28 days after enrollment', types:['social'] },
+      { num:5, name:'Week 5 — Credit & Pre-Approval', timing:'Send 35 days after enrollment', types:['email','flyer'] },
+    ],
+    'email,newsletter,social': [
+      { num:1, name:'Week 1 — Congratulations & Next Steps', timing:'Send immediately upon close', types:['email','newsletter'] },
+      { num:2, name:'Week 2 — Homeowner Tips', timing:'Send 7 days after close', types:['email'] },
+      { num:3, name:'Week 4 — Rate Check-In', timing:'Send 28 days after close', types:['social'] },
+      { num:4, name:'Week 6 — Referral Ask', timing:'Send 42 days after close', types:['email'] },
+    ],
+    'email,flyer,landing,social': [
+      { num:1, name:'Week 1 — Is Buying Right for You?', timing:'Send immediately upon enrollment', types:['email','flyer'] },
+      { num:2, name:'Week 2 — Understanding Your Budget', timing:'Send 7 days after enrollment', types:['email','landing'] },
+      { num:3, name:'Week 4 — The Pre-Approval Process', timing:'Send 28 days after enrollment', types:['email','flyer'] },
+      { num:4, name:'Week 6 — Rate & Market Update', timing:'Send 42 days after enrollment', types:['social'] },
+    ],
+    'email,flyer,social': [
+      { num:1, name:'Week 1 — Welcome & Introduction', timing:'Send immediately upon enrollment', types:['email','flyer'] },
+      { num:2, name:'Week 2 — VA Loan Benefits', timing:'Send 7 days', types:['email','flyer'] },
+      { num:3, name:'Week 3 — Eligibility Deep Dive', timing:'Send 14 days', types:['email'] },
+      { num:4, name:'Week 5 — Social Awareness', timing:'Send 35 days', types:['social'] },
+    ],
+    'email,newsletter,social': [
+      { num:1, name:'Rate Snapshot — This Week', timing:'Send first week of month', types:['email','newsletter'] },
+      { num:2, name:'Market Conditions Post', timing:'Send second week of month', types:['social'] },
+      { num:3, name:'Mid-Month Check-In', timing:'Send mid-month', types:['email'] },
+      { num:4, name:'End-of-Month Recap', timing:'Send last week of month', types:['social'] },
+    ],
+    'email,social': [
+      { num:1, name:'Strike Rate Alert — Personalized', timing:'Send immediately when rate threshold is crossed', types:['email'] },
+      { num:2, name:'Follow-Up — Social Proof', timing:'Send 3 days after no response', types:['social'] },
+      { num:3, name:'Final Outreach — Urgency', timing:'Send 7 days after initial alert', types:['email'] },
+    ],
+  };
+
+  const badgeColors = {
+    email: 'email', social: 'social', flyer: 'flyer', newsletter: 'newsletter', landing: 'landing'
+  };
+
+  const badgeLabels = {
+    email: 'Email', social: 'Social Post', flyer: 'Flyer', newsletter: 'Newsletter', landing: 'Landing Page'
+  };
+
+  function showView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewId).classList.add('active');
+    currentView = viewId;
+    updateUI(viewId);
+    document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('on'));
+    const tab = document.querySelector(`.demo-tab[onclick="showView('${viewId}')"]`);
+    if (tab) tab.classList.add('on');
+  }
+
+  function navTo(view, title, meta, types) {
+    activeCampaign = { title, meta, types };
+    
+    if (view === 'detail') {
+      buildStepsList(types);
+      document.getElementById('detail-title').textContent = title;
+      document.getElementById('detail-meta').textContent = meta;
+    }
+    
+    showView(view);
+  }
+
+  function buildStepsList(types) {
+    const list = document.getElementById('steps-list');
+    const steps = stepData[types] || stepData['email,flyer,social'];
+    
+    list.innerHTML = '';
+    steps.forEach((step, i) => {
+      const row = document.createElement('div');
+      row.className = 'step-row';
+      
+      const stepView = step.types.includes('social') && !step.types.includes('email') ? 'social-step' : 'email-step';
+      row.onclick = () => showView(stepView);
+      
+      const badges = step.types.map(t => 
+        `<span class="badge ${t}"><span class="badge-dot"></span>${badgeLabels[t]}</span>`
+      ).join('');
+
+      row.innerHTML = `
+        <div class="step-num">${step.num}</div>
+        <div class="step-info">
+          <div class="step-name">${step.name}</div>
+          <div class="step-timing">${step.timing}</div>
+        </div>
+        <div class="step-assets">${badges}</div>
+        <svg class="step-row-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+      `;
+      
+      list.appendChild(row);
+
+      if (i < steps.length - 1) {
+        const connector = document.createElement('div');
+        connector.className = 'step-connector';
+        list.appendChild(connector);
+      }
+    });
+  }
+
+  function goBack() {
+    if (currentView === 'email-step' || currentView === 'social-step') {
+      showView('detail');
+    } else if (currentView === 'detail') {
+      showView('library');
+    }
+  }
+
+  function updateUI(viewId) {
+    const bc = document.getElementById('breadcrumb');
+    const backBtn = document.getElementById('topbar-back-btn');
+    const cta = document.getElementById('topbar-cta');
+
+    if (viewId === 'library') {
+      bc.innerHTML = `<span class="bc-item active">Content Library</span>`;
+      backBtn.style.display = 'none';
+      cta.textContent = '+ New Campaign';
+    } else if (viewId === 'detail') {
+      bc.innerHTML = `
+        <span class="bc-item" onclick="showView('library')">Content Library</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item active">${activeCampaign.title}</span>
+      `;
+      backBtn.style.display = 'inline-flex';
+      cta.textContent = '+ Add Step';
+    } else if (viewId === 'email-step') {
+      bc.innerHTML = `
+        <span class="bc-item" onclick="showView('library')">Content Library</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item" onclick="showView('detail')">${activeCampaign.title || 'Campaign'}</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item active">Step 1 — Welcome &amp; Introduction</span>
+      `;
+      backBtn.style.display = 'inline-flex';
+      cta.textContent = 'Save Changes';
+    } else if (viewId === 'social-step') {
+      bc.innerHTML = `
+        <span class="bc-item" onclick="showView('library')">Content Library</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item" onclick="showView('detail')">${activeCampaign.title || 'Campaign'}</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item active">Step 4 — Rate Environment Update</span>
+      `;
+      backBtn.style.display = 'inline-flex';
+      cta.textContent = 'Save Changes';
+    }
+  }
+</script>
+
+</body>
+</html>
